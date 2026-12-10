@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    container_name: notes-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./sqlite_data:/app/data
+    networks:
+      - notes-net
+
+  frontend:
+    build: ./frontend
+    container_name: notes-frontend
+    ports:
+      - "5000:5000"
+    environment:
+      - BACKEND_URL=http://backend:8000/notes
+    depends_on:
+      - backend
+    networks:
+      - notes-net
+
+networks:
+  notes-net:
+    driver: bridge
